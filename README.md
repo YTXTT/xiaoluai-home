@@ -11,7 +11,9 @@
 ## 快速入口
 
 - **官网下载主页（GitHub Pages）**：https://ytxtt.github.io/xiaoluai-home/
-- **Releases 安装包入口**：https://github.com/YTXTT/xiaoluai-home/releases
+- **最新安装包直链（`V5.2.11`）**：https://github.com/YTXTT/xiaoluai-home/releases/download/v5.2.11/XLAI-Desktop-V5.2.11-Setup.exe
+- **校验文件（`.sha256`）**：https://github.com/YTXTT/xiaoluai-home/releases/download/v5.2.11/XLAI-Desktop-V5.2.11-Setup.exe.sha256
+- **Releases 页面**：https://github.com/YTXTT/xiaoluai-home/releases/tag/v5.2.11
 - **随身工作站互动主页（XLAI-P-V3.1）**：https://ytxtt.github.io/xlai-p/
 - **快速上手手册**：[`QUICKSTART.md`](QUICKSTART.md)
 - **版本校验台账（SHA-256）**：[`RELEASE-LEDGER.md`](RELEASE-LEDGER.md)
