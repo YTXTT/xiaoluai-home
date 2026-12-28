@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F1B38"/>
+      <stop offset="55%" stop-color="#0B1328"/>
+      <stop offset="100%" stop-color="#070C1A"/>
+    </linearGradient>
+    <radialGradient id="haloGrad" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.38"/>
+      <stop offset="65%" stop-color="#0284C7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dropGrad" x1="30%" y1="8%" x2="78%" y2="95%">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="28%" stop-color="#38BDF8"/>
+      <stop offset="72%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0284C7" flood-opacity="0.40"/>
+    </filter>
+  </defs>
+
+  <!-- 满幅零边距深邃星夜底座（彻底消除圆形/圆角头像框裁剪时的白边） -->
+  <rect x="0" y="0" width="256" height="256" fill="url(#bgGrad)"/>
+  <circle cx="128" cy="130" r="108" fill="url(#haloGrad)"/>
+
+  <!-- 晶润饱满的“小露”水滴与星芒主体（居中放大 8%） -->
+  <g transform="translate(128 128) scale(1.08) translate(-128 -128)">
+    <path filter="url(#dropShadow)"
+          d="M128 38 C128 38 190 108 190 150 C190 185.3 162.2 214 128 214 C93.8 214 66 185.3 66 150 C66 108 128 38 128 38 Z"
+          fill="url(#dropGrad)"/>
+    <path d="M128 49 C128 49 180 112 180 149 C180 179.4 156.7 204 128 204 C99.3 204 76 179.4 76 149 C76 112 128 49 128 49 Z"
+          fill="none" stroke="#E0F2FE" stroke-opacity="0.28" stroke-width="2.5"/>
+    <path d="M96 154 C91 135 97 112 111 91 C106 111 103 130 108 148 C110 156 99 162 96 154 Z"
+          fill="url(#shineGrad)"/>
+    <circle cx="115" cy="79" r="5" fill="#FFFFFF" fill-opacity="0.72"/>
+    <path d="M128 106 Q131.5 139.5 162 143 Q131.5 146.5 128 180 Q124.5 146.5 94 143 Q124.5 139.5 128 106 Z"
+          fill="url(#starGrad)"/>
+    <path d="M188 68 Q189.6 78.4 200 80 Q189.6 81.6 188 92 Q186.4 81.6 176 80 Q186.4 78.4 188 68 Z"
+          fill="#BAE6FD" fill-opacity="0.92"/>
+    <circle cx="72" cy="74" r="4" fill="#7DD3FC" fill-opacity="0.48"/>
+  </g>
+</svg>

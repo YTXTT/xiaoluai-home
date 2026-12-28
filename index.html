@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>小露 AI（Xiaolu AI）· 官方安装包下载与校验中心</title>
+  <meta name="description" content="小露 AI（Xiaolu AI）：住进你电脑与随身 U 盘里的 11 岗个人与商业 AI 团队，出厂零密钥白板安装包下载与 SHA-256 校验中心。" />
+  <link rel="icon" type="image/png" href="assets/xlai-icon-256.png" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0e1525;
+      --bg-card: rgba(16, 24, 42, 0.8);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #e2e8f0;
+      --text-strong: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --code-bg: rgba(2, 6, 23, 0.78);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      --hero-glow: radial-gradient(920px 440px at 18% -5%, rgba(56, 189, 248, 0.22), transparent 60%),
+                   radial-gradient(760px 380px at 88% 8%, rgba(99, 102, 241, 0.2), transparent 62%);
+    }
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elev: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(37, 99, 235, 0.36);
+      --text: #1e293b;
+      --text-strong: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #4f46e5;
+      --ok: #059669;
+      --warn: #d97706;
+      --code-bg: #eef2f8;
+      --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      --hero-glow: radial-gradient(900px 420px at 15% -10%, rgba(37, 99, 235, 0.11), transparent 60%),
+                   radial-gradient(760px 380px at 90% 10%, rgba(79, 70, 229, 0.09), transparent 60%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Hiragino Sans GB", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--hero-glow), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre, .mono { font-family: "Cascadia Code", "JetBrains Mono", "Consolas", monospace; }
+    .container { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text-strong); font-weight: 700; font-size: 16px; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; }
+    .nav { display: flex; align-items: center; gap: 18px; font-size: 14px; flex-wrap: wrap; }
+    .nav a { color: var(--muted); }
+    .nav a:hover { color: var(--text-strong); text-decoration: none; }
+    .theme-btn {
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
+      border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--border-strong); }
+
+    .hero { padding: 54px 0 36px; }
+    .hero-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: var(--shadow);
+    }
+    .hero-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+    .hero-avatar { width: 66px; height: 66px; border-radius: 16px; box-shadow: 0 10px 26px rgba(56, 189, 248, 0.25); }
+    .hero-title { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.18; color: var(--text-strong); letter-spacing: -0.02em; }
+    .hero-sub { margin: 4px 0 0; font-size: 14px; color: var(--accent); font-weight: 600; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--code-bg); color: var(--text);
+    }
+    .badge.ok { border-color: rgba(52, 211, 153, 0.35); color: var(--ok); }
+    .badge.info { border-color: var(--border-strong); color: var(--accent); }
+    .lead-copy { max-width: 960px; font-size: clamp(15.5px, 1.8vw, 17.5px); line-height: 1.82; color: var(--text-strong); }
+    .lead-copy p { margin: 0 0 14px; }
+    .lead-copy p:last-child { margin-bottom: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 12px; font-weight: 600; font-size: 14.5px;
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-strong);
+      cursor: pointer; text-decoration: none; transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--border-strong); text-decoration: none; }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff; border: none; box-shadow: 0 10px 24px rgba(56, 189, 248, 0.25);
+    }
+    .btn.sm { padding: 6px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    section { padding: 28px 0; }
+    .sec-head { margin-bottom: 18px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .sec-head h2 { margin: 0; font-size: 24px; color: var(--text-strong); }
+    .sec-head p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 920px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .card.featured {
+      grid-column: span 2;
+      border-color: var(--border-strong);
+      background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 8%, var(--bg-card)), var(--bg-card));
+    }
+    @media (max-width: 920px) { .card.featured { grid-column: span 1; } }
+    .card h3 { margin: 0 0 6px; font-size: 19px; color: var(--text-strong); }
+    .card-meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .notice {
+      margin-top: 12px; padding: 11px 14px; border-radius: 10px; font-size: 13px;
+      background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.35); color: var(--warn);
+    }
+    html[data-theme="light"] .notice { color: #92400e; background: #fef3c7; border-color: #fcd34d; }
+
+    .hash-box {
+      margin: 12px 0; padding: 10px 12px; border-radius: 10px;
+      background: var(--code-bg); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .hash-box code { font-size: 12px; word-break: break-all; color: var(--ok); }
+    .kv-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
+    .kv { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .kv span { display: block; font-size: 11.5px; color: var(--muted); }
+    .kv strong { font-size: 13.5px; color: var(--text-strong); }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .chip {
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--muted);
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: transparent; font-weight: 600; }
+    .search-input {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-elev); color: var(--text); font-size: 13.5px; min-width: 220px;
+    }
+
+    .roles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+    .role-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 15px;
+    }
+    .role-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .role-id { font-size: 12px; color: var(--accent); font-weight: 700; }
+    .role-grp { font-size: 11px; color: var(--muted); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+    .role-name { font-weight: 700; color: var(--text-strong); font-size: 15px; margin-bottom: 4px; }
+    .role-desc { font-size: 13px; color: var(--muted); margin: 0; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-card); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--code-bg); }
+    tr:last-child td { border-bottom: none; }
+
+    details {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 18px; margin-bottom: 10px;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--text-strong); font-size: 14.5px; }
+    details p { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+
+    .step-num {
+      width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 700; font-size: 13px; margin-bottom: 10px;
+    }
+
+    footer {
+      margin-top: 36px; padding: 28px 0 42px; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted);
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 90;
+      padding: 10px 16px; border-radius: 10px; background: var(--ok); color: #052e16;
+      font-weight: 700; font-size: 13px; box-shadow: var(--shadow);
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="assets/xlai-icon.svg" alt="小露 AI Logo" />
+        <span>小露 AI · 下载中心</span>
+      </div>
+      <nav class="nav">
+        <a href="#downloads">安装包下载</a>
+        <a href="#features">核心特性</a>
+        <a href="#roles">11 岗团队</a>
+        <a href="#releases">版本校验</a>
+        <a href="#quickstart">3 步上手</a>
+        <a href="#faq">常见问题</a>
+        <button class="theme-btn" id="themeToggle" type="button">切换浅色</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="top">
+      <div class="hero-panel">
+        <div class="hero-head">
+          <img class="hero-avatar" src="assets/xlai-avatar-128.png" alt="小露 AI 头像" />
+          <div>
+            <h1 class="hero-title">小露 AI（Xiaolu AI）</h1>
+            <div class="hero-sub">本地 Windows 与随身 U 盘 11 岗自主 AI 团队工作站 · 官方下载与校验中心</div>
+          </div>
+        </div>
+
+        <div class="lead-copy">
+          <p>小露 AI（Xiaolu AI），不是又一个只能陪聊的 AI 机器人，而是一支真正住进你电脑、甚至装进一枚 U 盘里的 11 岗个人与商业 AI 团队。</p>
+          <p>从情报调研、写标书做海报、全栈写代码到算账谈客户、守一线客服，它把 9+ 平台的免费与专业模型汇聚到本机网关统一调度，用断网沙箱复算数字、用高清实图自检交付、用独立审核严控质量，还能在零本地大模型显存负担下联动视觉生成、越用越懂你的本地记忆进化库，以及随时喊一声就帮你异步派单的桌面语音伙伴“陶乐妍”。</p>
+          <p>更难得的是，它把主权与安全刻在底层：零开机自启、零明文密钥、财务底价与对外岗位严格隔离，出厂零密钥白板安装包到手即用——让一个人拥有一支可审计、可回滚、永不失控的数字化梦之队。</p>
+        </div>
+
+        <div class="badges">
+          <span class="badge info">最新桌面版 V5.2.11（2026-12-28）</span>
+          <span class="badge ok">随身版 XLAI-P-V3.1 · 125/125 全通</span>
+          <span class="badge ok">净包门 46,739 文件 · 0 敏感命中</span>
+          <span class="badge">出厂零密钥白板安装包</span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#downloads">下载与核验安装包</a>
+          <a class="btn" href="https://ytxtt.github.io/xlai-p/" target="_blank" rel="noopener">随身版互动主页</a>
+          <a class="btn" href="https://github.com/YTXTT/xiaoluai-home/releases" target="_blank" rel="noopener">GitHub Releases</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <div class="sec-head">
+        <div>
+          <h2>安装包下载与版本入口</h2>
+          <p>遵循诚实交付原则：所有版本均公开精确字节数与 SHA-256 校验值，下载前可先核对完整性。</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card featured">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h3>XLAI-Desktop-V5.2.11-Setup.exe</h3>
+              <div class="card-meta">桌面轻量版最新构建 · 2026-12-28 · 11 岗互知与协同大脑 + 全量修复闭环</div>
+            </div>
+            <span class="badge info">最新版本</span>
+          </div>
+
+          <div class="kv-list">
+            <div class="kv"><span>安装包大小</span><strong>554,945,528 字节 (~529.2 MB)</strong></div>
+            <div class="kv"><span>适用系统</span><strong>Windows 10 / 11 x64 (NTFS)</strong></div>
+            <div class="kv"><span>核心引擎</span><strong>OpenClaw 2026.12.18 / Go 1.27.5</strong></div>
+            <div class="kv"><span>校验保障</span><strong>出厂零密钥 · 净包门 0 命中</strong></div>
+          </div>
+
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:4px;">SHA-256 官方校验值（安装前务必核对）：</div>
+          <div class="hash-box">
+            <code>38c8626f2c7bae3c336857ceac021b79fdac53fa12878d24bb408b65bf6de18f</code>
+            <button class="btn sm" type="button" data-copy="38c8626f2c7bae3c336857ceac021b79fdac53fa12878d24bb408b65bf6de18f">复制哈希</button>
+          </div>
+
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:4px;">PowerShell 一键核验命令：</div>
+          <div class="hash-box">
+            <code>Get-FileHash .\XLAI-Desktop-V5.2.11-Setup.exe -Algorithm SHA256</code>
+            <button class="btn sm" type="button" data-copy="Get-FileHash .\XLAI-Desktop-V5.2.11-Setup.exe -Algorithm SHA256">复制命令</button>
+          </div>
+
+          <div class="hero-actions" style="margin-top:16px;">
+            <a class="btn primary" href="https://github.com/YTXTT/xiaoluai-home/releases" target="_blank" rel="noopener">前往 Releases 下载</a>
+            <a class="btn" href="https://github.com/YTXTT/xiaoluai-home/blob/main/QUICKSTART.md" target="_blank" rel="noopener">快速上手手册</a>
+            <a class="btn" href="https://github.com/YTXTT/xiaoluai-home/blob/main/RELEASE-LEDGER.md" target="_blank" rel="noopener">完整校验台账</a>
+          </div>
+
+          <div class="notice">
+            当前状态：二进制安装包（约 529 MB）尚未上传至公开 Releases；安装包发布上线后，将直接在此页与 Releases 提供官方下载直链。
+          </div>
+        </article>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <article class="card">
+            <h3>XLAI-P-V3.1 随身工作站</h3>
+            <div class="card-meta">P18-5+ 终版收官 · U 盘即插即用</div>
+            <p style="font-size:13.5px;color:var(--muted);margin:0 0 12px;">
+              停机门禁 <strong>125/125 全通过</strong>，双端 <code>restic</code> 加密备份，零宿主机污染。
+            </p>
+            <div class="hero-actions" style="margin-top:10px;">
+              <a class="btn primary sm" href="https://ytxtt.github.io/xlai-p/" target="_blank" rel="noopener">访问随身版主页</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>XLAI-Leyan 陶乐妍</h3>
+            <div class="card-meta">桌面语音伙伴 · 异步派单中继</div>
+            <p style="font-size:13.5px;color:var(--muted);margin:0 0 12px;">
+              独立绿色目录、本地 SQLite/FTS5 无限记忆库、4 组离线唤醒词与财务私聊票据硬门禁。
+            </p>
+            <div class="hero-actions" style="margin-top:10px;">
+              <a class="btn sm" href="https://github.com/YTXTT/xiaoluai-home/blob/main/SECURITY.md" target="_blank" rel="noopener">安全与隐私说明</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="sec-head">
+        <div>
+          <h2>为什么选择小露 AI</h2>
+          <p>把工程纪律、安全隔离与多模态生产力装进一套轻量级本机工作站。</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>9+ 平台统一网关与隔离回退</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">Bifrost 本机网关 + 虚拟密钥分权 + 跨平台故障隔离，单平台异常不连坐冷却；支持 Google A–H 多账号、45s 思考分片体检与加密备份恢复。</p>
+        </div>
+        <div class="card">
+          <h3>零显存负担视觉与多格式交付</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">内置无头 Edge 高清海报、3:4 轮播套图与中文 PDF 渲染，离线导出带原生公式的 Excel / Word / PPT，并可联动零本地权重的云端 BYOK 视听工作流。</p>
+        </div>
+        <div class="card">
+          <h3>断网精算沙箱 + 独立审核闭环</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">断网沙箱（DuckDB + 受限 Python）算清每笔 ROI 与报价；关键交付经独立审核岗位复算哈希、数值与图片尺寸，严控质量。</p>
+        </div>
+        <div class="card">
+          <h3>本地记忆进化库与 11 岗互知</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">本地 SQLite WAL + FTS5 记忆库沉淀偏好、错题与候选进化技能；内置实时团队花名册视图，11 岗互知边界与协作搭档。</p>
+        </div>
+        <div class="card">
+          <h3>安全与用户主权刻在底层</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">仅监听 <code>127.0.0.1</code>，零开机自启，DPAPI / <code>age</code> 加密凭据，财务底价与外向岗位严格隔离；一切 UAC 与安全确认框仅由人亲手点击。</p>
+        </div>
+        <div class="card">
+          <h3>无损原地升级与完整可回滚</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">支持自动锁定上次目录的无损原地覆盖升级，完整保护密钥、配置与记忆库；路由与随身版数据均可快速回滚与双端加密备份。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles">
+      <div class="sec-head">
+        <div>
+          <h2>11 岗协同团队矩阵</h2>
+          <p>研发与治理 7 岗 + 商业与增长 4 岗，日常轻轨直通，重要交付走独立审核。</p>
+        </div>
+        <div class="filter-bar" id="roleFilters">
+          <button class="chip active" type="button" data-group="all">全部 11 岗</button>
+          <button class="chip" type="button" data-group="研发与治理">研发与治理 (7)</button>
+          <button class="chip" type="button" data-group="商业与增长">商业与增长 (4)</button>
+        </div>
+      </div>
+      <div class="roles-grid" id="rolesGrid"></div>
+    </section>
+
+    <section id="releases">
+      <div class="sec-head">
+        <div>
+          <h2>版本校验台账（XLAI-Desktop V5.2 — V5.2.11）</h2>
+          <p>完整公开全部 12 版补丁递增记录，支持实时检索与一键复制 SHA-256。</p>
+        </div>
+        <input class="search-input" id="relSearch" type="search" placeholder="搜索版本 / 记忆 / ComfyUI / Google..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>版本</th>
+              <th>核心更新亮点</th>
+              <th>字节数</th>
+              <th>SHA-256（点击复制）</th>
+            </tr>
+          </thead>
+          <tbody id="relTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="sec-head">
+        <div>
+          <h2>3 步快速上手与本机端口一览</h2>
+          <p>所有服务严格仅监听本机回环 <code>127.0.0.1</code>，零对外暴露。</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>校验并安装白板包</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">使用 <code>Get-FileHash</code> 核对官方 SHA-256 后安装至任意 NTFS 目录。支持无损原地覆盖升级。</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>离线录钥与一键初始化</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">打开本机模型编排中心（<code>28101</code>），录入至少 1 家平台的 API Key（DPAPI 本机加密密封），一键完成平台与虚拟密钥初始化。</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>启动网关开启对话</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">右键托盘启动核心网关（静默无黑框）与引擎，在协同工作台（<code>28790</code>）或控制台（<code>28789</code>）召唤小露团队。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:16px;">
+        <table>
+          <thead>
+            <tr><th>端口</th><th>组件名称</th><th>作用说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">28080</td><td>Bifrost 核心网关</td><td>虚拟密钥鉴权、跨平台隔离与回退链调度</td></tr>
+            <tr><td class="mono">28090</td><td>sing-box 本地代理</td><td>自动跟随 Windows 系统代理并防自环，无则直连</td></tr>
+            <tr><td class="mono">28101</td><td>Model Studio 编排中心</td><td>5 Tab 路由编排、DPAPI 录钥、45s 流式体检、加密备份</td></tr>
+            <tr><td class="mono">28789</td><td>OpenClaw 聊天控制台</td><td>只读配置控制台（须经托盘或工作台带令牌打开）</td></tr>
+            <tr><td class="mono">28790</td><td>协同工作台（补充层）</td><td>11 岗详情、自由群聊、财务私聊票据、能力灯与记忆面板</td></tr>
+            <tr><td class="mono">8188</td><td>空壳 ComfyUI（可选）</td><td>零本地权重 BYOK 视听工作流节点</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <div>
+          <h2>常见问题（FAQ）</h2>
+          <p>覆盖硬件要求、安全隔离、凭据管理与无损升级。</p>
+        </div>
+      </div>
+      <details>
+        <summary>需要昂贵的独立显卡才能跑吗？</summary>
+        <p>不需要。小露 AI 不要求在本地部署庞大通用大模型，而是将多平台免费与专业模型汇聚到本机网关统一调度；普通核显办公本即可流畅使用，视觉生成亦可搭配零本地权重的 BYOK 节点。</p>
+      </details>
+      <details>
+        <summary>安装包里包含真实密钥或个人数据吗？</summary>
+        <p>绝不包含。所有白板安装包打包前强制通过净包门禁扫描（V5.2.11 扫描 46,739 个文件全 0 敏感命中），确保零密钥、零 DPAPI 密文、零个人数据库、零硬编码路径。</p>
+      </details>
+      <details>
+        <summary>覆盖升级会冲掉我配好的模型、密钥和记忆吗？</summary>
+        <p>不会。V5.2.10+ 自动锁定上次安装目录，保护用户配置文件与既有 DPAPI 密钥、模型库、个人画像记忆库并支持幂等平滑升级。</p>
+      </details>
+      <details>
+        <summary>商业部门和内部财务底价如何防泄露？</summary>
+        <p>内部财务分区采用路径规范化硬拦截与应用层票据控制，外向岗位无权读取且永不与内部经营顾问同群。我们如实声明其属于应用层隔离边界，详见安全策略文档。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-links">
+        <a href="https://github.com/YTXTT/xiaoluai-home" target="_blank" rel="noopener">下载中心仓库</a>
+        <a href="https://github.com/YTXTT/xiaoluai-home/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/YTXTT/xiaoluai-home/blob/main/QUICKSTART.md" target="_blank" rel="noopener">快速上手手册</a>
+        <a href="https://github.com/YTXTT/xiaoluai-home/blob/main/RELEASE-LEDGER.md" target="_blank" rel="noopener">校验台账</a>
+        <a href="https://github.com/YTXTT/xiaoluai-home/blob/main/SECURITY.md" target="_blank" rel="noopener">安全策略</a>
+        <a href="https://ytxtt.github.io/xlai-p/" target="_blank" rel="noopener">随身版主页 (xlai-p)</a>
+      </div>
+      <div>© 2026 YTXTT / 小露 AI 项目所有者 · All Rights Reserved. 所涉第三方开源组件各自适用其原始许可。</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var ROLES = [
+        { id: 'main', name: '小露 · 特别助理兼团队总管', group: '研发与治理', desc: '统筹 11 岗并行派单、1–2 步快反直办、产物归集与记忆进化统筹。' },
+        { id: 'audit', name: '独立审核', group: '研发与治理', desc: '只审不写，重轨一票否决；独立复算数字、哈希、diff 与 PNG 物理尺寸。' },
+        { id: 'intel', name: '情报研究', group: '研发与治理', desc: '一手信源溯源调研、长文档拆解与沙箱量化对比简报。' },
+        { id: 'tech', name: '研发工程师', group: '研发与治理', desc: '全栈开发、根因定位、回归实测与无头 Edge 截图自检。' },
+        { id: 'tech-gui', name: '视觉观察', group: '研发与治理', desc: '桌面软件探测、高清截屏观察与白名单键鼠操控（与视觉设计分离）。' },
+        { id: 'docs', name: '标书合同与文档主编', group: '研发与治理', desc: '标书/合同/方案成稿、复杂扫描件解析、PDF 导出与金额一致性校验。' },
+        { id: 'design', name: 'UI 与视觉设计师', group: '研发与治理', desc: '原型/信息图/架构图/海报叠字/BYOK 生图，强制五项看图自检。' },
+        { id: 'growth', name: '增长运营', group: '商业与增长', desc: '多渠道原生脚本、3:4 轮播套图、合规预检与漏斗复盘。' },
+        { id: 'sales', name: '售前与销售顾问', group: '商业与增长', desc: '公开背调、需求诊断、带公式 ROI 售前四件套与商机管道管理。' },
+        { id: 'cs', name: '客服与客户成功', group: '商业与增长', desc: '报错截图 L1 查库排障、续费分层预警与二线升级工单。' },
+        { id: 'biz', name: '内部经营顾问', group: '商业与增长', desc: '内部财务与经营底线测算，仅限 1v1 票据私聊，永不面向外部。' }
+      ];
+
+      var RELEASES = [
+        { ver: 'V5.2.11', note: '11 岗团队互知与协同大脑（实时花名册只读视图 + 全员协作搭档）', bytes: '554,945,528', sha: '38c8626f2c7bae3c336857ceac021b79fdac53fa12878d24bb408b65bf6de18f' },
+        { ver: 'V5.2.10', note: '本地使用者画像记忆进化库 + 4 项无损原地覆盖升级加固', bytes: '554,930,808', sha: '50b6dc6c5bd2ade854cf9410fcdfc40d71c43eb0c67f7261005fecd100b7a165' },
+        { ver: 'V5.2.9', note: '修复部分模型因 tool_use_failed 被体检误判不支持工具', bytes: '554,901,210', sha: '24715c47c6e4b818a0431faa2b48a6099a3dd18ba716ceef71ef6e17f5cdbdec' },
+        { ver: 'V5.2.8', note: '增强备份导入兼容性补齐与主控渲染工具放行', bytes: '554,902,334', sha: 'a24ae910521fc8985f8e4e998ff03c972849b9054b465ecb917b7d85b5976d6f' },
+        { ver: 'V5.2.7', note: '网关零黑框启动硬门禁 + 编排中心前端渲染稳定性修复', bytes: '554,901,177', sha: '741ea558a497cd6666cb602a9794bbacebe0d610d791b5f1cabd5ef12efbc51d' },
+        { ver: 'V5.2.6', note: 'Google 多账号独立管理（A–H）+ 第三方兼容模型请求参数优化', bytes: '554,901,849', sha: 'c45eac45b7285ff692244656b71c01254232d68593beb93491adde0cef913446' },
+        { ver: 'V5.2.5', note: '核心网关免 UAC 静默启动 + 文件/桌面工具与并行编排升级', bytes: '554,887,850', sha: '0fbf73a0c43ed211a6493077b35e6de54e064cbd65311f4d7125d30f98a7e425' },
+        { ver: 'V5.2.4', note: 'ComfyUI 视频首帧支持 + 非 /v1 版本段兼容 + 层级暂停/恢复', bytes: '557,982,469', sha: '9860f17d74f13906831e4c6a1e140094cfebe9a12f322d620f3edcfde8fbcafa' },
+        { ver: 'V5.2.3', note: 'ComfyUI 上游异常精准解析与内容安全提示分类', bytes: '557,970,375', sha: 'd4688e1ea48aabc9aaef9f403a5bb7068e14ca3d2c7e041185a2cfa4724098e3' },
+        { ver: 'V5.2.2', note: '跨权限工具密钥白名单加密投影修复', bytes: '557,969,433', sha: '753e7b03273d7532072bf0d21755e6dc4212b9411d6e6683e2d6a5f0d9c8a1ee' },
+        { ver: 'V5.2.1', note: '统一多工具文件发送路径 + 视听工作流修复 + 补丁递增规范', bytes: '554,852,192', sha: '18c6520ffcde029ba552fc4713c6e2ab3ccdc29aaa5dcae5974f285e35ec9cca' },
+        { ver: 'V5.2', note: '补丁递增基线首版（含加密备份、多模态与跨平台隔离）', bytes: '554,852,193', sha: 'f8e9b814341495e189380e15c3ef379cc448e65520e1bbb1b0cd298ae0383346' }
+      ];
+
+      function el(tag, attrs, text) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+        }
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('已复制到剪贴板');
+          }).catch(function () { fallbackCopy(text); });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = el('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('已复制到剪贴板'); } catch (e) { showToast('请手动选中复制'); }
+        document.body.removeChild(ta);
+      }
+
+      function renderRoles(group) {
+        var grid = document.getElementById('rolesGrid');
+        grid.textContent = '';
+        ROLES.filter(function (r) { return group === 'all' || r.group === group; }).forEach(function (r) {
+          var card = el('div', { class: 'role-card' });
+          var top = el('div', { class: 'role-top' });
+          top.appendChild(el('span', { class: 'role-id mono' }, r.id));
+          top.appendChild(el('span', { class: 'role-grp' }, r.group));
+          card.appendChild(top);
+          card.appendChild(el('div', { class: 'role-name' }, r.name));
+          card.appendChild(el('p', { class: 'role-desc' }, r.desc));
+          grid.appendChild(card);
+        });
+      }
+
+      function renderReleases(q) {
+        var tbody = document.getElementById('relTbody');
+        tbody.textContent = '';
+        var kw = (q || '').trim().toLowerCase();
+        var list = RELEASES.filter(function (r) {
+          return !kw || (r.ver + ' ' + r.note + ' ' + r.sha).toLowerCase().indexOf(kw) !== -1;
+        });
+        if (!list.length) {
+          var tr = el('tr');
+          tr.appendChild(el('td', { colspan: '4', style: 'color:var(--muted);text-align:center;' }, '未找到匹配的版本记录'));
+          tbody.appendChild(tr);
+          return;
+        }
+        list.forEach(function (r) {
+          var tr = el('tr');
+          var verTd = el('td');
+          verTd.appendChild(el('strong', { class: 'mono' }, r.ver));
+          tr.appendChild(verTd);
+          tr.appendChild(el('td', null, r.note));
+          tr.appendChild(el('td', { class: 'mono' }, r.bytes));
+          var shaTd = el('td');
+          var btn = el('button', { class: 'btn sm mono', type: 'button', title: r.sha }, r.sha.slice(0, 16) + '… 复制');
+          btn.addEventListener('click', function () { copyText(r.sha); });
+          shaTd.appendChild(btn);
+          tr.appendChild(shaTd);
+          tbody.appendChild(tr);
+        });
+      }
+
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeToggle');
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeBtn.textContent = theme === 'dark' ? '切换浅色' : '切换深色';
+        try { localStorage.setItem('xlai_dl_theme', theme); } catch (e) {}
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('xlai_dl_theme'); } catch (e) {}
+      applyTheme(saved === 'light' ? 'light' : 'dark');
+      themeBtn.addEventListener('click', function () {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () { copyText(btn.getAttribute('data-copy')); });
+      });
+
+      document.querySelectorAll('#roleFilters .chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('#roleFilters .chip').forEach(function (c) { c.classList.remove('active'); });
+          chip.classList.add('active');
+          renderRoles(chip.getAttribute('data-group'));
+        });
+      });
+
+      document.getElementById('relSearch').addEventListener('input', function (e) {
+        renderReleases(e.target.value);
+      });
+
+      renderRoles('all');
+      renderReleases('');
+    })();
+  </script>
+</body>
+</html>

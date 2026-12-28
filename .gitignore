@@ -1,0 +1,12 @@
+.env
+*.key
+*.pem
+*.dpapi
+*.sealed
+*.xlaibak
+*.age
+*.db
+*.exe
+*.log
+.DS_Store
+Thumbs.db
