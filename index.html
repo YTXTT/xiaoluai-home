@@ -244,9 +244,9 @@
         </div>
 
         <div class="badges">
-          <span class="badge info">最新桌面版 V5.2.11（2026-12-28）</span>
+          <span class="badge info">当前可下载版本：V5.2.11（已发布）</span>
+          <span class="badge ok">最新内部迭代预告：V5.2.12–V5.2.19（安装包待上架）</span>
           <span class="badge ok">随身版 XLAI-P-V3.1 · 125/125 全通</span>
-          <span class="badge ok">净包门 46,739 文件 · 0 敏感命中</span>
           <span class="badge">出厂零密钥白板安装包</span>
         </div>
 
@@ -271,7 +271,7 @@
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
             <div>
               <h3>XLAI-Desktop-V5.2.11-Setup.exe</h3>
-              <div class="card-meta">桌面轻量版最新构建 · 2026-12-28 · 11 岗互知与协同大脑 + 全量修复闭环</div>
+              <div class="card-meta">当前可下载版本 · 2026-12-28 已发布 · 11 岗互知与协同大脑（V5.2.12–V5.2.19 安装包待上架）</div>
             </div>
             <span class="badge ok">已发布 · 可直接下载</span>
           </div>
@@ -319,7 +319,7 @@
             <h3>XLAI-Leyan 陶乐妍</h3>
             <div class="card-meta">桌面语音伙伴 · 异步派单中继</div>
             <p style="font-size:13.5px;color:var(--muted);margin:0 0 12px;">
-              独立绿色目录、本地 SQLite/FTS5 无限记忆库、4 组离线唤醒词与财务私聊票据硬门禁。
+              独立绿色目录、本地 SQLite/FTS5 无限记忆库、7 组离线唤醒词、直连本机 ComfyUI 出图与专属托盘控制面板。
             </p>
             <div class="hero-actions" style="margin-top:10px;">
               <a class="btn sm" href="https://github.com/YTXTT/xiaoluai-home/blob/main/SECURITY.md" target="_blank" rel="noopener">安全与隐私说明</a>
@@ -382,8 +382,8 @@
     <section id="releases">
       <div class="sec-head">
         <div>
-          <h2>版本校验台账（XLAI-Desktop V5.2 — V5.2.11）</h2>
-          <p>完整公开全部 12 版补丁递增记录，支持实时检索与一键复制 SHA-256。</p>
+          <h2>版本校验台账（当前可下载 V5.2.11 · 内部迭代预告 V5.2.12–V5.2.19）</h2>
+          <p>完整公开全部 20 版补丁递增记录（V5.2.12–V5.2.19 为内部迭代预告与校验台账，安装包待上架），支持实时检索与一键复制 SHA-256。</p>
         </div>
         <input class="search-input" id="relSearch" type="search" placeholder="搜索版本 / 记忆 / ComfyUI / Google..." />
       </div>
@@ -505,7 +505,15 @@
       ];
 
       var RELEASES = [
-        { ver: 'V5.2.11', note: '11 岗团队互知与协同大脑（实时花名册只读视图 + 全员协作搭档）', bytes: '554,945,528', sha: '38c8626f2c7bae3c336857ceac021b79fdac53fa12878d24bb408b65bf6de18f' },
+        { ver: 'V5.2.19 (安装包待上架)', note: '聊天页零 30s 闪烁闭环 + 本地 ComfyUI Checkpoint 优先与参考图上传', bytes: '510,284,941', sha: 'ceb01695ee339f69bc7ff46a01b7b8c80dfff5ce6c8f056f4523767da405d241' },
+        { ver: 'V5.2.18 (安装包待上架)', note: '全链路无黑框后台启动 ComfyUI 与桌面脚本（WMI 脱离启动器）', bytes: '510,283,834', sha: 'bd95b1af342b82ce83d138cb25901f63092569c53d7374fe81c3c35ab4cb9d54' },
+        { ver: 'V5.2.17 (安装包待上架)', note: '聊天控制台固定复用令牌、托盘单实例互斥、编译缓存与插件租约加固', bytes: '510,281,201', sha: '965dede35e1f0edac858cfcf62e247d5a966c115e6f0cf109bb7c164f22a44ed' },
+        { ver: 'V5.2.16 (安装包待上架)', note: '根治子智能体 MCP 委派链路 + 清理幽灵工具 + UI 静态质检与双视口验真', bytes: '510,277,742', sha: 'cdfecd37a7c4c80131d5c61aa045b874c717946426eb0ab2bc27fd1b6ec85bf8' },
+        { ver: 'V5.2.15 (安装包待上架)', note: '开放主控至内部经营顾问 1v1 可控派单（完整保留三区与票据硬隔离）', bytes: '510,266,450', sha: '73e3a6998784240bbe0439ade3e184c40fbc67e411414baf5735a399e52b9c33' },
+        { ver: 'V5.2.14 (安装包待上架)', note: '确定性办公与文档引擎（xlai_doc_io、Job 进程笼、母版引擎与异构复核）', bytes: '510,266,388', sha: '60cc92a579a270abbe10fcea7258a86147f3393409a3994bb810ed466f15bd41' },
+        { ver: 'V5.2.13 (安装包待上架)', note: '互动视图迭代封板基线', bytes: '—', sha: '6bf37fcd6b1f66f4d0b5f0cd615cdda9929b7865e691738ef57de580c0ef65f' },
+        { ver: 'V5.2.12 (安装包待上架)', note: '集成 xlai-iui 智能互动视图迭代基线', bytes: '495,114,289', sha: '6cf8af93622c0e7286fd83a25fdcabdc3b4d6775179afa42cee82c17c8a5d0cc' },
+        { ver: 'V5.2.11 (当前可下载)', note: '11 岗团队互知与协同大脑（实时花名册只读视图 + 全员协作搭档）', bytes: '554,945,528', sha: '38c8626f2c7bae3c336857ceac021b79fdac53fa12878d24bb408b65bf6de18f' },
         { ver: 'V5.2.10', note: '本地使用者画像记忆进化库 + 4 项无损原地覆盖升级加固', bytes: '554,930,808', sha: '50b6dc6c5bd2ade854cf9410fcdfc40d71c43eb0c67f7261005fecd100b7a165' },
         { ver: 'V5.2.9', note: '修复部分模型因 tool_use_failed 被体检误判不支持工具', bytes: '554,901,210', sha: '24715c47c6e4b818a0431faa2b48a6099a3dd18ba716ceef71ef6e17f5cdbdec' },
         { ver: 'V5.2.8', note: '增强备份导入兼容性补齐与主控渲染工具放行', bytes: '554,902,334', sha: 'a24ae910521fc8985f8e4e998ff03c972849b9054b465ecb917b7d85b5976d6f' },

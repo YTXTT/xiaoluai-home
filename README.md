@@ -11,12 +11,16 @@
 ## 快速入口
 
 - **官网下载主页（GitHub Pages）**：https://ytxtt.github.io/xiaoluai-home/
-- **最新安装包直链（`V5.2.11`）**：https://github.com/YTXTT/xiaoluai-home/releases/download/v5.2.11/XLAI-Desktop-V5.2.11-Setup.exe
+- **当前可下载版本（`V5.2.11` · 已发布）**：https://github.com/YTXTT/xiaoluai-home/releases/download/v5.2.11/XLAI-Desktop-V5.2.11-Setup.exe
 - **校验文件（`.sha256`）**：https://github.com/YTXTT/xiaoluai-home/releases/download/v5.2.11/XLAI-Desktop-V5.2.11-Setup.exe.sha256
 - **Releases 页面**：https://github.com/YTXTT/xiaoluai-home/releases/tag/v5.2.11
 - **随身工作站互动主页（XLAI-P-V3.1）**：https://ytxtt.github.io/xlai-p/
 - **快速上手手册**：[`QUICKSTART.md`](QUICKSTART.md)
-- **版本校验台账（SHA-256）**：[`RELEASE-LEDGER.md`](RELEASE-LEDGER.md)
+- **最新内部迭代预告 / 校验台账（`V5.2.12`–`V5.2.19`，安装包待上架）**：[`RELEASE-LEDGER.md`](RELEASE-LEDGER.md)
 - **安全与隔离声明**：[`SECURITY.md`](SECURITY.md)
 
+> **版本区分说明（2026-12-31）**：
+> - **当前可下载版本：`V5.2.11`**（已正式上架 Releases，上方直链及官网主按钮下载的均为 `V5.2.11` 安装包）。
+> - **最新内部迭代预告 / 校验台账：`V5.2.12`–`V5.2.19`（安装包待上架）**：已完成本地封板与自动化验证（含确定性办公文档引擎、UI 静态质检与双视口验真、子智能体 MCP 全链路修复、28789 聊天页零刷新闪烁加固、全链路无黑框后台启动、本地 ComfyUI 模型优先与参考图保脸，配套「陶乐妍」亦已支持直连本机 ComfyUI 出图、21 套动态表情与双托盘控制面板），待统一上架 Releases 后开放公开下载。
+>
 > 本仓库仅发布公开下载页、校验码与用户文档；内部研发日志与工程总档案独立保存于私有仓库。
